@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>円の内接正多角形</title>
+</head>
+<body>
+  <h3>円に内接する正多角形</h3>
+
+  辺の数：
+  <input type="number" id="n" value="5" min="3">
+  <button onclick="draw()">作図</button>
+
+  <br><br>
+  <canvas id="canvas"></canvas>
+
+  <script>
+    function setupCanvas(canvas) {
+      const ctx = canvas.getContext("2d");
+      const ratio = window.devicePixelRatio || 1;
+
+      const size = 400;
+      canvas.style.width = size + "px";
+      canvas.style.height = size + "px";
+      canvas.width = size * ratio;
+      canvas.height = size * ratio;
+
+      ctx.scale(ratio, ratio);
+      return ctx;
+    }
+
+    function draw() {
+      const n = Number(document.getElementById("n").value);
+      if (n < 3) return;
+
+      const canvas = document.getElementById("canvas");
+      const ctx = setupCanvas(canvas);
+
+      const cx = 200, cy = 200, r = 150;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let k = 0; k < n; k++) {
+        const angle = 2 * Math.PI * k / n;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+  </script>
+</body>
+</html>
